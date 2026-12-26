@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; font-src 'self'; connect-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Free, open-source file tools. Convert and compress images, manage PDFs, transform data and more directly on your device.">
+<meta name="theme-color" content="#f6f8fc">
+<title>NOAH Tools — Free, private file tools</title>
+<link rel="icon" href="icon.png" type="image/png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css?v=2.1.2">
+<script src="config.js?v=2.1.2" defer></script>
+<script type="module" src="app.js?v=2.1.2"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header"><div class="shell header-inner">
+<a class="brand" href="./"><span class="brand-mark">N</span><span>NOAH<span class="brand-light"> Tools</span></span></a>
+<nav aria-label="Main navigation"><a href="#tools">All tools</a><a href="#applications">Applications</a><a href="#privacy">Privacy</a><a href="#contact">Contact</a></nav>
+<div class="header-actions"><a id="sourceLink" class="source-link" href="#contact">Open source <span aria-hidden="true">↗</span></a><button class="icon-button" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">☾</button></div>
+</div></header>
+<main id="main">
+<section class="hero shell"><div class="hero-copy">
+<div class="eyebrow"><span class="dot"></span> OPEN SOURCE. BUILT FOR EVERYONE.</div>
+<h1>Make your files<br>work for <em>you.</em></h1>
+<p>Convert, compress and organize files with one simple toolkit. No account, no added watermarks, no file uploads.</p>
+<div class="hero-actions"><a class="primary" href="#tools">Explore all tools <span>↓</span></a><a class="text-link" href="#privacy">How it works <span>↗</span></a></div>
+<div class="benefits"><span>✓ Free to use</span><span>✓ Private by design</span><span>✓ No sign-up</span></div>
+</div><div class="hero-panel">
+<div class="panel-head"><div><span class="mini-label">FILE TOOLKIT</span><h2>What do you need to do?</h2></div><span class="local-pill"><span class="dot"></span> On-device</span></div>
+<div class="dropzone" id="quickDrop" tabindex="0" role="button" aria-label="Choose files to see matching tools">
+<span class="upload-icon" aria-hidden="true">↑</span><strong>Drag & drop files here</strong><span>or browse your device</span><button class="primary compact" id="quickBrowse" type="button">Choose files</button>
+<input id="quickInput" type="file" multiple hidden>
+</div><div class="format-line" role="group" aria-label="Find tools by format"><button type="button" data-home-format="pdf">PDF</button><button type="button" data-home-format="jpg">JPG</button><button type="button" data-home-format="png">PNG</button><button type="button" data-home-format="webp">WebP</button><button type="button" data-home-format="csv">CSV</button><button type="button" data-home-format="zip">ZIP</button><button type="button" data-home-format="">All formats →</button></div><p class="panel-note">Choose files to see recommended actions. Everything stays on your device.</p>
+</div></section>
+<section id="applications" class="shell application-section">
+<div class="application-heading"><div><div class="eyebrow">APPLICATION DOCUMENT ASSISTANT</div><h2>Ready for your next application.</h2><p>Prepare your photo, signature and certificate images for job and college application forms.</p></div></div>
+<div class="application-grid"><button class="application-card" data-app-tool="application-photo"><span class="application-icon">ID</span><span><strong>Application photo</strong><small>Exact dimensions · target KB</small></span><span class="arrow">↗</span></button><button class="application-card" data-app-tool="application-signature"><span class="application-icon">SIG</span><span><strong>Signature formatter</strong><small>Fit to a white canvas</small></span><span class="arrow">↗</span></button><button class="application-card" data-app-tool="application-certificates"><span class="application-icon">PDF</span><span><strong>Certificate bundle</strong><small>Combine image documents</small></span><span class="arrow">↗</span></button></div><p class="application-note">Check the official form's requirements. Nothing is automatically submitted or certified.</p></section>
+<section class="tools-section shell" id="tools">
+<div class="section-head"><div><div class="eyebrow">THE TOOLKIT</div><h2>Find the right tool.</h2><p>Everything you need, all in one place.</p></div><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search tools or formats..." maxlength="120" autocomplete="off" aria-label="Search tools"><kbd>/</kbd></label></div>
+<div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
+<div id="toolCount" class="tool-count" aria-live="polite"></div><div id="toolGrid" class="tool-grid"></div>
+</section>
+<section class="privacy-section" id="privacy"><div class="shell privacy-inner"><div><div class="eyebrow">PRIVACY, NOT A TRADE-OFF</div><h2>Your files. Your business.</h2><p>Processing happens right on your device. No account, tracking pixels, or upload service. Native tools run in an isolated background worker. Experimental engines remain disabled in this release. File contents are not uploaded or saved by the application.</p></div><div class="privacy-features"><article><span class="feature-icon">⌑</span><div><h3>Local processing</h3><p>Files stay in your browser's memory during processing.</p></div></article><article><span class="feature-icon">◇</span><div><h3>No forced watermarks</h3><p>Your output remains yours. Download without branding.</p></div></article><article><span class="feature-icon">⌘</span><div><h3>Open source</h3><p>Inspect the code, suggest changes, or run it yourself.</p></div></article></div></div></section>
+<section class="shell contact" id="contact"><div><div class="eyebrow">LET'S MAKE IT BETTER</div><h2>Have something in mind?</h2><p>Suggest a utility, report a bug, contribute code, or tell us about a project you would like to build.</p></div><div class="contact-actions"><button class="primary" id="contactBtn">Contact us <span>↗</span></button><a class="secondary" id="issuesLink" href="#contact">Suggest an improvement</a></div></section>
+</main>
+<footer><div class="shell footer-inner"><div><a class="brand" href="./"><span class="brand-mark">N</span><span>NOAH<span class="brand-light"> Tools</span></span></a><p>Free, private tools for everyday files.</p></div><div class="footer-links"><a href="#tools">All tools</a><a href="#privacy">Privacy policy</a><a href="SECURITY.md">Security</a><a href="LICENSE">MIT License</a><a href="#contact">Contact</a></div><span class="copyright">© NOAH Tools · v2.1.2</span></div></footer>
+<dialog id="workDialog" class="dialog" aria-labelledby="workTitle" aria-describedby="workDesc"><div class="dialog-top"><div><div class="eyebrow" id="workCategory"></div><h2 id="workTitle"></h2><p id="workDesc"></p></div><button id="closeWork" class="icon-button close" aria-label="Close tool">×</button></div><div class="dialog-body">
+<div id="workNotice" class="notice" hidden></div>
+<div id="fileHeader" class="file-header" hidden><strong id="fileHeading">Your files</strong><div class="file-header-actions"><button type="button" class="secondary" id="addMore">Add files</button><button type="button" class="secondary" id="replaceFiles">Replace</button></div></div>
+<div class="work-drop" id="workDrop" tabindex="0" role="button" aria-label="Add files"><span>＋</span><strong>Drop or choose files</strong><small id="acceptHint"></small><input id="workInput" type="file" multiple hidden></div><input id="replaceInput" type="file" multiple hidden><div id="fileList" class="file-list"></div><div id="workError" role="alert" class="error" hidden></div>
+<div id="compatibilityNotice" class="compatibility-notice" role="status" hidden><p id="compatibilityText"></p></div>
+<section id="quickOptions" class="tool-finder" aria-label="Choose a tool" hidden>
+<div id="finderPanel">
+<label class="finder-search"><span aria-hidden="true">⌕</span><input id="finderSearch" type="search" placeholder="Search tools, e.g. JPG to PNG, compress" maxlength="120" autocomplete="off" aria-label="Search all tools or file formats"><button id="finderReset" type="button" class="finder-clear" hidden>Clear</button></label>
+<div class="finder-tabs" role="group" aria-label="Browse tools"><button type="button" class="filter" id="finderRecommended" aria-pressed="true">For your files</button><button type="button" class="filter" id="finderAll" aria-pressed="false">All tools <span id="finderTotal">43</span></button></div>
+<div id="finderSummary" class="finder-summary" aria-live="polite"></div>
+<div id="finderBrowse" hidden><div id="finderFormats" class="finder-formats" role="group" aria-label="Browse by file format"></div><div class="finder-filter-row"><label class="finder-category"><select id="finderCategory" aria-label="Tool category"><option>All</option><option>Applications</option><option>PDF</option><option>Images</option><option>Documents</option><option>Data</option><option>Media</option><option>Files</option></select></label><button type="button" class="filter" id="finderCompatible" aria-pressed="false">Matches my files</button><button type="button" class="filter" id="finderAvailable" aria-pressed="false">Available now</button></div></div>
+<div id="finderRecommendations"></div><p id="finderCount" class="finder-count" aria-live="polite"></p><div id="finderList" class="finder-list" aria-label="Matching tools"></div>
+<button type="button" class="secondary finder-more" id="finderMore">Browse all tools</button>
+</div>
+<div id="finderSelected" class="finder-selected" hidden><div><span class="selected-label">Selected action</span><strong id="selectedAction"></strong></div><button id="finderToggle" class="secondary finder-toggle" type="button">Change tool</button></div>
+</section>
+<div id="previewBox" class="preview-box" hidden></div><section id="processPanel" aria-label="Tool settings" hidden><div id="settings" class="settings"></div><div class="work-controls"><button class="secondary" id="clearFiles">Clear files</button><button class="secondary" id="cancelJob" hidden>Cancel operation</button><button class="primary" id="runTool">Process files <span>→</span></button></div><div id="progressBox" hidden><progress class="progress-track" id="progressBar" max="100" value="0"></progress><p id="progressText" aria-live="polite"></p></div><div id="results" class="results" aria-live="polite"></div></section></div></dialog>
+<dialog id="contactDialog" class="dialog small-dialog"><div class="dialog-top"><div><div class="eyebrow">CONTACT NOAH TOOLS</div><h2>Send your feedback</h2><p>We welcome ideas, bug reports and project enquiries.</p></div><button id="closeContact" class="icon-button close" aria-label="Close contact">×</button></div><form id="contactForm" class="dialog-body"><label>Topic<select id="contactTopic"><option>Feature suggestion</option><option>Bug report</option><option>Project enquiry</option><option>General feedback</option></select></label><label>Your message<textarea id="contactMessage" rows="5" maxlength="2000" required placeholder="Tell us what you have in mind..."></textarea></label><div id="contactNote" class="notice"></div><button class="primary" id="contactSubmit" type="submit">Continue</button><p id="contactStatus" aria-live="polite"></p></form></dialog>
+<noscript><p class="notice">NOAH Tools requires JavaScript to process files locally.</p></noscript>
+</body></html>

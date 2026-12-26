@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {parseCSV,makeCSV,csvJSON,jsonCSV,createZip,openZip,crc32,gzipFile,hashFile,parsePages,markdownHTML,textDocx} from '../engines.js';
+import {tools,compatible,infer} from '../catalog.js';
+test('quoted CSV, embedded linebreak, UTF-8, CRLF',()=>{const a=[['name','note'],['Shakthi','hello, "world"\nline'],['Tamil','வணக்கம்']];assert.deepEqual(parseCSV(makeCSV(a)),a);assert.deepEqual(JSON.parse(csvJSON(makeCSV(a))),[{name:'Shakthi',note:'hello, "world"\nline'},{name:'Tamil',note:'வணக்கம்'}]);});
+test('JSON conversion and CSV validation',()=>{assert.equal(jsonCSV('[{"a":1},{"b":2}]'),'a,b\r\n1,\r\n,2');assert.throws(()=>csvJSON('a,a\n1,2'));assert.throws(()=>parseCSV('a,"bad'));});
+test('ZIP roundtrip, UTF-8 names, duplicate names, CRC',async()=>{const files=[{name:'hello.txt',blob:new Blob(['abc'.repeat(100)])},{name:'hello.txt',blob:new Blob(['another'])},{name:'தமிழ்.txt',blob:new Blob(['text'])}];const zip=await createZip(files);const out=await openZip(zip);assert.deepEqual(out.map(f=>f.name),['hello.txt','hello-2.txt','தமிழ்.txt']);assert.equal(await out[0].blob.text(),'abc'.repeat(100));assert.equal(crc32(new TextEncoder().encode('123456789')),0xcbf43926);});
+test('ZIP rejects corrupt archives',async()=>{await assert.rejects(()=>openZip(new Blob(['bad'])));});
+test('GZIP roundtrip',async()=>{const f=new File(['hello hello hello'],'data.txt');const g=await gzipFile(f);const o=await gzipFile(new File([g.blob],g.name),true);assert.equal(await o.blob.text(),'hello hello hello');assert.equal(o.name,'data.txt');});
+test('SHA-256 known vector',async()=>assert.equal(await hashFile(new File(['abc'],'a')),'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'));
+test('page selection and invalid ranges',()=>{assert.deepEqual(parsePages('3,1-2,3',3),[2,0,1,2]);assert.throws(()=>parsePages('4',3));assert.throws(()=>parsePages('2-1',3));});
+test('Markdown escapes injected HTML',()=>{const h=markdownHTML('# Hello\n<script>alert(1)</script>');assert.match(h,/<h1>Hello<\/h1>/);assert.doesNotMatch(h,/<script>/);});
+test('DOCX structure and UTF-8',async()=>{const f=await textDocx('Hello\nவணக்கம்','a.docx');const contents=await openZip(f.blob,{preservePaths:true});assert.deepEqual(contents.map(x=>x.name),['[Content_Types].xml','_rels/.rels','word/document.xml']);assert.match(await contents[2].blob.text(),/வணக்கம்/);});
+test('catalog unique IDs and valid routing',()=>{assert.equal(new Set(tools.map(t=>t.id)).size,tools.length);const files=[new File(['x'],'x.png')];assert.equal(infer(files),'image-convert');assert(compatible(tools.find(t=>t.id==='image-convert'),files));assert(!compatible(tools.find(t=>t.id==='pdf-merge'),files));});

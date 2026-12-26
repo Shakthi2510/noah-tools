@@ -1,0 +1,24 @@
+import { mkdir, cp, readdir, copyFile, writeFile, readFile, rm } from 'node:fs/promises';
+import {join,resolve} from 'node:path';
+const root=resolve(import.meta.dirname,'..'),nm=join(root,'node_modules'),vendor=join(root,'vendor');
+await rm(vendor,{recursive:true,force:true});await mkdir(vendor,{recursive:true});
+async function copy(pkg,src,dst){const target=join(vendor,dst);await mkdir(join(target,'..'),{recursive:true});await cp(join(nm,pkg,src),target,{recursive:true});}
+await copy('pdf-lib','dist/pdf-lib.min.js','pdf-lib/pdf-lib.min.js');
+for(const f of ['pdf.mjs','pdf.worker.mjs'])await copy('pdfjs-dist','build/'+f,'pdfjs/'+f);
+for(const f of ['standard_fonts','cmaps'])await copy('pdfjs-dist',f,'pdfjs/'+f);
+const includeMedia=process.env.NOAH_ENABLE_MEDIA==='1';
+if(includeMedia){await copy('@ffmpeg/ffmpeg','dist/umd','ffmpeg');await copy('@ffmpeg/core','dist/umd','ffmpeg-core');}
+await copy('tesseract.js','dist/tesseract.min.js','tesseract/tesseract.min.js');
+await copy('tesseract.js','dist/worker.min.js','tesseract/worker.min.js');
+await mkdir(join(vendor,'tesseract-core'),{recursive:true});
+for(const f of await readdir(join(nm,'tesseract.js-core')))if(/\.wasm(\.js)?$/.test(f))await copyFile(join(nm,'tesseract.js-core',f),join(vendor,'tesseract-core',f));
+async function find(p){for(const item of await readdir(p,{withFileTypes:true})){const f=join(p,item.name);if(item.isDirectory()){const v=await find(f);if(v)return v;}else if(item.name==='eng.traineddata.gz')return f;}return null;}
+const lang=await find(join(nm,'@tesseract.js-data/eng'));if(!lang)throw Error('English OCR language model missing.');await mkdir(join(vendor,'tessdata'),{recursive:true});await copyFile(lang,join(vendor,'tessdata','eng.traineddata.gz'));
+await mkdir(join(vendor,'licenses'),{recursive:true});
+const packages=['pdf-lib','pdfjs-dist','@ffmpeg/ffmpeg','@ffmpeg/core','tesseract.js','tesseract.js-core','@tesseract.js-data/eng'];
+const notices=[];
+for(const pkg of packages){const p=join(nm,pkg),j=JSON.parse(await readFile(join(p,'package.json'),'utf8'));notices.push(pkg+' '+j.version+': '+(j.license||'See package license')+' — '+(typeof j.repository==='string'?j.repository:j.repository?.url||''));for(const f of await readdir(p))if(/^(license|licence|notice|copying)(\.|$)/i.test(f))await cp(join(p,f),join(vendor,'licenses',pkg.replaceAll('/','_')+'-'+f),{recursive:true});}
+await writeFile(join(vendor,'licenses','PACKAGES.txt'),notices.join('\n')+'\nSee THIRD_PARTY.md for FFmpeg source and redistribution information.\n');
+console.log('Optional processing engines installed locally.');
+
+await writeFile(join(vendor,'engines.json'),JSON.stringify({engines:['pdf','ocr',...(includeMedia?['media']:[])]}));
